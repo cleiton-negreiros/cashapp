@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+            <p class="text-dark-400 text-sm">Receitas</p>
+            <p class="text-2xl font-bold text-emerald-400 mt-1">R$ {{ "%.2f"|format(summary.total_receitas)|replace('.', ',') }}</p>
+        </div>
+        <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+            <p class="text-dark-400 text-sm">Despesas</p>
+            <p class="text-2xl font-bold text-red-400 mt-1">R$ {{ "%.2f"|format(summary.total_despesas)|replace('.', ',') }}</p>
+        </div>
+        <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+            <p class="text-dark-400 text-sm">Saldo</p>
+            <p class="text-2xl font-bold {% if summary.saldo >= 0 %}text-emerald-400{% else %}text-red-400{% endif %} mt-1">R$ {{ "%.2f"|format(summary.saldo)|replace('.', ',') }}</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+            <h3 class="text-lg font-semibold mb-4">Despesas por Categoria</h3>
+            <div id="chart-categories" class="w-full" style="height: 350px;"></div>
+        </div>
+        <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+            <h3 class="text-lg font-semibold mb-4">Receitas vs Despesas</h3>
+            <div id="chart-types" class="w-full" style="height: 350px;"></div>
+        </div>
+    </div>
+
+    <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+        <h3 class="text-lg font-semibold mb-4">Evolução por Período</h3>
+        <div id="chart-monthly" class="w-full" style="height: 300px;"></div>
+    </div>
+
+    <div class="bg-dark-900 rounded-xl p-5 border border-dark-800">
+        <h3 class="text-lg font-semibold mb-4">Últimas Transações</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-dark-400 border-b border-dark-800">
+                        <th class="text-left py-3 px-2">Data</th>
+                        <th class="text-left py-3 px-2">Descrição</th>
+                        <th class="text-left py-3 px-2 hidden sm:table-cell">Categoria</th>
+                        <th class="text-right py-3 px-2">Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transactions[:15] %}
+                    <tr class="border-b border-dark-800/50 hover:bg-dark-800/50 transition-colors">
+                        <td class="py-3 px-2 text-dark-300">{{ t.date }}</td>
+                        <td class="py-3 px-2">{{ t.description }}</td>
+                        <td class="py-3 px-2 hidden sm:table-cell"><span class="px-2 py-1 rounded-full text-xs bg-dark-800 text-dark-300">{{ t.category }}</span></td>
+                        <td class="py-3 px-2 text-right font-medium {% if t.value >= 0 %}text-emerald-400{% else %}text-red-400{% endif %}">R$ {{ "%.2f"|format(t.value)|replace('.', ',') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href="/transactions" class="mt-4 inline-block text-sm text-emerald-400 hover:text-emerald-300 transition-colors">Ver todas →</a>
+    </div>
+</div>
+
+<script>
+const summaryData = {{ summary|tojson }};
+const transactionsData = {{ transactions|tojson }};
+initCharts(summaryData, transactionsData);
+</script>
+{% endblock %}

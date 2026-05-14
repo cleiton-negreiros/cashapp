@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashApp - Finanças Pessoais</title>
+    <meta name="description" content="Controle de finanças pessoais">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/static/icons/icon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-dark-950 text-dark-100 min-h-screen">
+    <nav class="sticky top-0 z-50 bg-dark-900/80 backdrop-blur-lg border-b border-dark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <img src="/static/icons/icon.svg" alt="CashApp" class="w-8 h-8">
+                    <span class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">CashApp</span>
+                </div>
+                <div class="flex gap-2">
+                    <a href="/" class="px-3 py-2 rounded-lg text-sm font-medium {% if request.url.path == '/' %}bg-dark-800 text-emerald-400{% else %}text-dark-400 hover:text-dark-100{% endif %} transition-colors">Dashboard</a>
+                    <a href="/transactions" class="px-3 py-2 rounded-lg text-sm font-medium {% if request.url.path == '/transactions' %}bg-dark-800 text-emerald-400{% else %}text-dark-400 hover:text-dark-100{% endif %} transition-colors">Transações</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {% block content %}{% endblock %}
+    </main>
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/pwa.js"></script>
+</body>
+</html>

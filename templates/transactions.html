@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-4">
+    <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Todas as Transações</h2>
+        <span class="text-sm text-dark-400">{{ transactions|length }} registros</span>
+    </div>
+
+    <div class="bg-dark-900 rounded-xl border border-dark-800 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="text-dark-400 border-b border-dark-800 bg-dark-800/50">
+                        <th class="text-left py-3 px-4">Data</th>
+                        <th class="text-left py-3 px-4">Descrição</th>
+                        <th class="text-left py-3 px-4 hidden md:table-cell">Tipo</th>
+                        <th class="text-left py-3 px-4 hidden sm:table-cell">Categoria</th>
+                        <th class="text-right py-3 px-4">Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-body">
+                    {% for t in transactions %}
+                    <tr class="border-b border-dark-800/50 hover:bg-dark-800/50 transition-colors">
+                        <td class="py-3 px-4 text-dark-300 whitespace-nowrap">{{ t.date }}</td>
+                        <td class="py-3 px-4">{{ t.description }}</td>
+                        <td class="py-3 px-4 hidden md:table-cell">
+                            <span class="px-2 py-1 rounded-full text-xs {% if 'Receita' in t.type %}bg-emerald-400/10 text-emerald-400{% elif 'Investimento' in t.type %}bg-cyan-400/10 text-cyan-400{% else %}bg-dark-700 text-dark-300{% endif %}">{{ t.type }}</span>
+                        </td>
+                        <td class="py-3 px-4 hidden sm:table-cell"><span class="px-2 py-1 rounded-full text-xs bg-dark-800 text-dark-300">{{ t.category }}</span></td>
+                        <td class="py-3 px-4 text-right font-medium {% if t.value >= 0 %}text-emerald-400{% else %}text-red-400{% endif %}">R$ {{ "%.2f"|format(t.value)|replace('.', ',') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
